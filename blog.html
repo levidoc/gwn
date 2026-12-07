@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092788">
+  <title>Blog | Car Care and Road Tips | Goldwagen</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    :root {
+      --blue: #082687;
+      --blue-deep: #061f70;
+      --red: #e52235;
+      --ink: #20283a;
+      --muted: #687184;
+      --line: #e5e8ef;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #fff; }
+    button, input { font: inherit; }
+    .content-width { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+    .site-header { color: #fff; background: var(--blue); box-shadow: 0 2px 8px #081c5a26; }
+    .header-top { min-height: 60px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 20px; border-bottom: 1px solid #ffffff24; }
+    .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px; border: 0; color: inherit; background: transparent; cursor: pointer; }
+    .icon-button svg { width: 21px; height: 21px; }
+    .menu-button { justify-self: start; padding-left: 0; }
+    .header-actions { display: flex; justify-self: end; gap: 8px; }
+    .logo { display: block; width: 190px; height: auto; }
+    .cart-count { display: inline-grid; width: 19px; height: 19px; place-items: center; border-radius: 50%; color: #fff; background: var(--red); font-size: 12px; font-weight: 700; }
+    .desktop-links { display: none; align-items: center; justify-content: center; gap: 25px; min-height: 40px; padding: 0 24px; border-top: 1px solid #ffffff20; font-size: 12px; font-weight: 700; }
+    .desktop-links a { color: #fff; text-decoration: none; }
+    .desktop-links a:hover { text-decoration: underline; }
+    .nav-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 1280px; margin: auto; padding: 6px 15px 10px; }
+    .tool-button { min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #ffffff26; border-radius: 6px; color: #fff; background: #ffffff0d; font-size: 12px; font-weight: 700; letter-spacing: .15px; text-decoration: none; cursor: pointer; }
+    .tool-button:hover { background: #ffffff20; }
+    .tool-button svg { width: 15px; height: 15px; }
+    .branch-button, .search-wrap { grid-column: 1 / -1; }
+    .search-wrap { height: 40px; display: flex; align-items: center; border: 1px solid #ffffff30; border-radius: 6px; background: #ffffff25; overflow: hidden; }
+    .search-wrap input { width: 100%; height: 100%; padding: 0 15px; border: 0; outline: 0; color: #fff; background: transparent; font-size: 13px; }
+    .search-wrap input::placeholder { color: #d7def4a6; }
+    .search-wrap button { width: 48px; height: 100%; border: 0; color: #fff; background: transparent; cursor: pointer; }
+    .search-wrap svg { width: 18px; height: 18px; }
+
+    .page-intro { padding: 26px 0 20px; }
+    .breadcrumb { margin: 0 0 13px; color: #7a8495; font-size: 12px; }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .page-intro h1 { margin: 0 0 8px; color: #1d273b; font-size: clamp(29px, 3.5vw, 39px); line-height: 1.15; }
+    .page-intro p:last-child { max-width: 740px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    .featured-story { width: 100%; min-height: 265px; display: grid; grid-template-columns: 1.1fr .9fr; overflow: hidden; border: 0; border-radius: 8px; color: #fff; background: #092b7d; text-align: left; cursor: pointer; }
+    .featured-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 30px clamp(22px, 5vw, 58px); }
+    .feature-label { display: inline-block; margin-bottom: 14px; padding: 6px 9px; border: 1px solid #ffffff55; border-radius: 3px; color: #e0e8ff; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .featured-heading { max-width: 520px; display: block; margin: 0 0 12px; font-size: clamp(24px, 3vw, 35px); font-weight: 700; line-height: 1.15; }
+    .featured-summary { max-width: 500px; display: block; margin: 0 0 18px; color: #dce5ff; font-size: 13px; line-height: 1.6; }
+    .feature-read { color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+    .feature-art { position: relative; min-height: 265px; overflow: hidden; background: radial-gradient(ellipse at 68% 28%, #4f87d6 0, transparent 33%), linear-gradient(145deg, #123f99, #061c60 72%); }
+    .feature-art::before { position: absolute; right: -14%; bottom: -34%; width: 125%; height: 95%; border: 14px solid #ffffff24; border-radius: 50% 50% 0 0; background: linear-gradient(115deg, #061d5d, #17479b); content: ""; transform: rotate(-12deg); }
+    .feature-art::after { position: absolute; right: 12%; bottom: 14%; width: 46%; height: 5px; border-radius: 50%; background: #f5f7ff; box-shadow: 0 -21px 0 -1px #ffffff90, 0 20px 0 -1px #ffffff90; content: ""; transform: rotate(-14deg); }
+    .feature-art-mark { position: absolute; z-index: 1; top: 17%; right: 13%; color: #ffffff24; font-size: clamp(52px, 9vw, 115px); font-weight: 800; letter-spacing: -.08em; }
+    .blog-area { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 34px; padding: 40px 0 58px; }
+    .blog-sidebar h2 { margin: 2px 0 14px; color: #222b3c; font-size: 16px; }
+    .category-list { display: grid; gap: 5px; }
+    .category-button { min-height: 39px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 0; border-radius: 4px; color: #536077; background: transparent; font-size: 12px; text-align: left; cursor: pointer; }
+    .category-button:hover, .category-button[aria-pressed="true"] { color: var(--blue); background: #edf1fc; }
+    .category-count { color: #8a93a3; font-size: 11px; }
+    .blog-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 0 0 15px; }
+    .blog-list-heading h2 { margin: 0; color: #222b3c; font-size: 20px; }
+    .article-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .blog-search { position: relative; margin-bottom: 17px; }
+    .blog-search input { width: 100%; height: 42px; padding: 0 42px 0 13px; border: 1px solid #dfe3eb; border-radius: 5px; color: #263248; background: #fff; font-size: 13px; }
+    .blog-search input:focus { outline: 2px solid #b8c8ff; border-color: var(--blue); }
+    .blog-search svg { position: absolute; top: 11px; right: 13px; width: 19px; height: 19px; color: #687184; pointer-events: none; }
+    .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .article-card { min-width: 0; display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; color: inherit; background: #fff; text-align: left; cursor: pointer; transition: transform .16s ease, box-shadow .16s ease; }
+    .article-card:hover { box-shadow: 0 8px 20px #18264814; transform: translateY(-2px); }
+    .article-art { position: relative; height: 142px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #fff; background: linear-gradient(135deg, #143a91, #3278b2); }
+    .article-art::before { position: absolute; right: -18px; bottom: -38px; width: 155px; height: 155px; border: 1px solid #ffffff50; border-radius: 50%; content: ""; box-shadow: 0 0 0 20px #ffffff12, 0 0 0 42px #ffffff0a; }
+    .article-art::after { position: absolute; right: 20%; bottom: 20px; left: 20%; height: 2px; background: #ffffff8c; box-shadow: 0 -10px 0 -0.5px #ffffff60; content: ""; transform: rotate(-6deg); }
+    .article-art span { position: relative; z-index: 1; max-width: 80%; color: #fff; font-size: 22px; font-weight: 800; letter-spacing: .08em; text-align: center; text-shadow: 0 2px 8px #06183d70; }
+    .article-art[data-theme="safety"] { background: linear-gradient(135deg, #133771, #398d9b); }
+    .article-art[data-theme="faq"] { background: linear-gradient(135deg, #303f70, #7d8fb1); }
+    .article-art[data-theme="latest"] { background: linear-gradient(135deg, #6b2733, #dd7454); }
+    .article-art[data-theme="maintenance"] { background: linear-gradient(135deg, #24564b, #5ca17a); }
+    .article-card-body { display: flex; flex: 1; flex-direction: column; padding: 14px; }
+    .article-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; color: #758095; font-size: 10px; }
+    .article-category { color: var(--blue); font-weight: 700; }
+    .article-card-title { display: block; margin: 0 0 8px; color: #20283a; font-size: 15px; font-weight: 700; line-height: 1.35; }
+    .article-card-excerpt { display: block; margin: 0 0 13px; color: #687184; font-size: 12px; line-height: 1.5; }
+    .read-more { margin-top: auto; color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+    .no-articles { grid-column: 1 / -1; padding: 40px 18px; border: 1px dashed #d5dbe6; border-radius: 6px; color: var(--muted); text-align: center; }
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 24px; }
+    .page-button { min-width: 34px; height: 34px; padding: 0 9px; border: 1px solid #dfe3eb; border-radius: 4px; color: #536077; background: #fff; font-size: 12px; cursor: pointer; }
+    .page-button:hover, .page-button[aria-current="page"] { border-color: var(--blue); color: #fff; background: var(--blue); }
+    .page-button:disabled { cursor: default; opacity: .45; }
+
+    .newsletter { padding: 34px 0; color: #fff; background: var(--blue); }
+    .newsletter-inner { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 25px; }
+    .newsletter h2 { margin: 0 0 8px; font-size: 20px; }
+    .newsletter p { margin: 0; color: #dbe4ff; font-size: 13px; line-height: 1.5; }
+    .newsletter-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .newsletter-form input { width: 100%; min-width: 0; height: 42px; padding: 0 10px; border: 1px solid #ffffff40; border-radius: 4px; color: #fff; background: #ffffff12; font-size: 12px; }
+    .newsletter-form input::placeholder { color: #dbe4ff; }
+    .newsletter-form button { min-height: 42px; grid-column: 1 / -1; border: 0; border-radius: 4px; color: #fff; background: var(--red); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .newsletter-message { grid-column: 1 / -1; min-height: 16px; font-size: 12px; }
+    .site-footer { color: #dce4ff; background: var(--blue-deep); }
+    .footer-intro { display: grid; grid-template-columns: 175px 1fr auto; align-items: center; gap: 25px; padding: 27px 0; border-bottom: 1px solid #ffffff20; }
+    .footer-logo { display: block; width: 155px; height: auto; }
+    .footer-intro p { margin: 0; color: #e5eaff; font-size: 13px; line-height: 1.6; }
+    .footer-columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 27px 0; }
+    .footer-column h3 { margin: 0 0 14px; color: #fff; font-size: 13px; text-transform: uppercase; }
+    .footer-column a { display: block; width: fit-content; margin-bottom: 11px; color: #dce4ff; font-size: 12px; text-decoration: none; }
+    .footer-column a:hover { color: #fff; text-decoration: underline; }
+    .footer-column p { margin: 0 0 12px; color: #dce4ff; font-size: 12px; line-height: 1.55; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding: 15px 0; border-top: 1px solid #ffffff20; color: #c3cdec; font-size: 11px; }
+    .footer-socials { display: flex; gap: 8px; }
+    .footer-socials a { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #ffffff35; border-radius: 50%; color: #fff; font-size: 11px; text-decoration: none; }
+    .cookie-banner { position: fixed; z-index: 5; right: 0; bottom: 0; left: 0; padding: 15px max(18px, calc((100% - 1200px) / 2)); border-top: 1px solid #e1e3e7; background: #fff; box-shadow: 0 -3px 14px #151c2a12; }
+    .cookie-banner[hidden] { display: none; }
+    .cookie-banner p { margin: 0 0 12px; color: #626a78; font-size: 13px; line-height: 1.5; }
+    .cookie-actions { display: flex; gap: 10px; }
+    .cookie-button { min-width: 150px; min-height: 40px; padding: 0 16px; border: 1px solid #d9dce2; border-radius: 6px; color: #3d4655; background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .cookie-button.accept { border-color: var(--blue); color: #fff; background: var(--blue); }
+    .preferences-list { display: grid; gap: 17px; }
+    .preferences-list label { display: flex; justify-content: space-between; gap: 12px; color: #263248; font-size: 13px; }
+    .preferences-list p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    @media (min-width: 900px) {
+      .header-top { min-height: 66px; padding: 0 max(24px, calc((100% - 1240px) / 2)); }
+      .desktop-links { display: flex; }
+      .nav-tools { grid-template-columns: 1.15fr .8fr .8fr 2fr; padding: 12px 24px 14px; }
+      .branch-button, .search-wrap { grid-column: auto; }
+      .tool-button { min-height: 42px; }
+    }
+    @media (max-width: 1050px) {
+      .blog-area { grid-template-columns: 185px minmax(0, 1fr); gap: 22px; }
+      .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      .blog-area { grid-template-columns: 1fr; gap: 22px; padding-top: 30px; }
+      .category-list { display: flex; flex-wrap: wrap; gap: 6px; }
+      .category-button { min-height: 35px; border: 1px solid #e5e8ef; background: #fff; }
+      .category-button[aria-pressed="true"] { border-color: #d7def4; background: #edf1fc; }
+      .newsletter-inner { grid-template-columns: 1fr; gap: 18px; }
+      .footer-intro { grid-template-columns: 1fr auto; gap: 15px; }
+      .footer-intro p { grid-column: 1 / -1; grid-row: 2; }
+      .footer-columns { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .header-top { min-height: 60px; padding: 0 14px; }
+      .logo { width: 166px; }
+      .header-actions { gap: 3px; }
+      .header-actions .icon-button { padding: 6px; }
+      .nav-tools { padding: 6px 15px 10px; }
+      .page-intro { padding-top: 20px; }
+      .featured-story { grid-template-columns: 1fr; }
+      .featured-copy { min-height: 220px; padding: 25px 22px; }
+      .feature-art { min-height: 145px; }
+      .feature-art::before { bottom: -84%; }
+      .feature-art-mark { top: 10%; }
+      .article-grid { grid-template-columns: 1fr; gap: 12px; }
+      .article-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); }
+      .article-art { height: 100%; min-height: 150px; }
+      .article-art span { font-size: 15px; }
+      .article-card-body { padding: 12px; }
+      .article-card-title { font-size: 14px; }
+      .blog-list-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .footer-intro { grid-template-columns: 1fr auto; }
+      .footer-logo { width: 145px; }
+      .cookie-banner { padding: 14px 18px 16px; }
+      .cookie-actions { gap: 8px; }
+      .cookie-button { min-width: 0; flex: 1; padding: 0 8px; }
+    }
+    @media (max-width: 360px) {
+      .logo { width: 145px; }
+      .header-actions svg { width: 19px; height: 19px; }
+      .tool-button { font-size: 10px; }
+      .cookie-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <button class="icon-button menu-button" type="button" aria-label="Open menu" data-drawer="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <a href="index.html" aria-label="Goldwagen home"><img class="logo" src="https://media.goldwagen.com/stores/za.co.storefront8.vysfl1.goldwagen/pictures/goldwagen-logo-head_w8jf.png" alt="Goldwagen"></a>
+      <div class="header-actions">
+        <button class="icon-button" type="button" aria-label="Shopping cart" data-drawer="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-count">0</span></button>
+        <button class="icon-button" type="button" aria-label="Sign in" data-drawer="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20z"/></svg></button>
+      </div>
+    </div>
+    <nav class="desktop-links" aria-label="Main navigation"><a href="about.html">About</a><a href="index.html#departments">Departments</a><a href="part-brands.html">Part brands</a><a href="index.html#featured">Latest specials</a><a href="blog.html" aria-current="page">Blog</a><a href="vehicle-brands.html">Vehicle brands</a></nav>
+    <div class="nav-tools">
+      <button class="tool-button branch-button" type="button" data-modal="branch-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h14v18H5zM8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></svg>CHOOSE YOUR BRANCH</button>
+      <a class="tool-button" href="index.html#parts-finder"><span aria-hidden="true">⌕</span>PARTS FINDER</a>
+      <button class="tool-button" type="button" data-drawer="account"><span aria-hidden="true">▱</span>MY GARAGE</button>
+      <form class="search-wrap" id="search-form" role="search"><input id="site-search" name="search" type="search" placeholder="SEARCH.. (OE NUMBER, GW NUMBER, DESCRIPTION, ETC)" aria-label="Search car parts"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></form>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <div class="content-width">
+        <p class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Blog</p>
+        <h1>Latest news from Goldwagen</h1>
+        <p>Helpful car-care explainers, practical DIY ideas and road-safety notes for the journeys ahead.</p>
+      </div>
+    </section>
+
+    <section class="content-width" aria-label="Featured article">
+      <button class="featured-story" type="button" data-featured-article>
+        <span class="featured-copy">
+          <span class="feature-label">Featured story · 4 min read</span>
+          <span class="featured-copy-inner"><span class="featured-heading" role="heading" aria-level="2">Small checks today can make every trip easier</span><span class="featured-summary">A simple routine for getting to know your car and spotting little maintenance needs before they become bigger distractions.</span><span class="feature-read">READ THE STORY &nbsp; →</span></span>
+        </span>
+        <span class="feature-art" aria-hidden="true"><span class="feature-art-mark">ROAD<br>READY</span></span>
+      </button>
+    </section>
+
+    <section class="content-width blog-area">
+      <aside class="blog-sidebar" aria-labelledby="categories-heading">
+        <h2 id="categories-heading">All Blogs</h2>
+        <div class="category-list" id="category-list"></div>
+      </aside>
+      <div class="blog-main">
+        <div class="blog-list-heading"><h2 id="listing-title">Latest articles</h2><span class="article-count" id="article-count" aria-live="polite"></span></div>
+        <label class="blog-search">
+          <input id="blog-search" type="search" placeholder="Search articles" aria-label="Search articles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        </label>
+        <div class="article-grid" id="article-grid"></div>
+        <nav class="pagination" id="pagination" aria-label="Article pages"></nav>
+      </div>
+    </section>
+  </main>
+
+  <section class="newsletter" id="newsletter">
+    <div class="content-width newsletter-inner">
+      <div><h2>SIGN UP TO OUR NEWSLETTER</h2><p>Get product updates, helpful guides and the latest offers in your inbox.</p></div>
+      <form class="newsletter-form" id="newsletter-form">
+        <input name="firstName" autocomplete="given-name" placeholder="First name" aria-label="First name" required>
+        <input name="lastName" autocomplete="family-name" placeholder="Last name" aria-label="Last name" required>
+        <input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" aria-label="Phone number">
+        <input name="email" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+        <button type="submit">SUBSCRIBE</button><span class="newsletter-message" id="newsletter-message" aria-live="polite"></span>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="content-width">
+      <div class="footer-intro"><a href="index.html" aria-label="Goldwagen home"><img class="footer-logo" src="https://media.goldwagen.com/stores/za.co.storefront8.vysfl1.goldwagen/pictures/goldwagen-logo-head_w8jf.png" alt="Goldwagen"></a><p>Find quality parts and trusted service for your next journey. Use the parts finder or contact your local branch for help.</p><button class="tool-button" type="button" data-modal="branch-modal">STORE LOCATOR</button></div>
+      <div class="footer-columns">
+        <div class="footer-column"><h3>Information</h3><a href="about.html">About us</a><a href="index.html#featured">Latest specials</a><a href="part-brands.html">Part brands</a><a href="vehicle-brands.html">Vehicle brands</a><a href="blog.html">Blog</a></div>
+        <div class="footer-column"><h3>Compliance</h3><a href="about.html">Terms and conditions</a><a href="about.html">Privacy information</a><a href="about.html">Returns information</a></div>
+        <div class="footer-column"><h3>Accounts</h3><a href="#" data-drawer="account">Account profile</a><a href="#" data-drawer="account">Saved vehicles</a><a href="#" data-drawer="account">Order history</a></div>
+        <div class="footer-column"><h3>Contact us</h3><p>Need help finding a part or a nearby branch?</p><a href="#" data-modal="branch-modal">Find your nearest branch</a><a href="index.html#parts-finder">Search for a part</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Goldwagen. All rights reserved.</span><div class="footer-socials" aria-label="Social links"><a href="#newsletter" aria-label="Facebook">f</a><a href="#newsletter" aria-label="Instagram">◎</a><a href="#newsletter" aria-label="YouTube">▶</a></div></div>
+    </div>
+  </footer>
+
+  <aside class="cookie-banner" id="cookie-banner" aria-label="Cookie notice">
+    <p>By clicking “Accept All Cookies”, you agree to the storing of cookies on your device to enhance site navigation, analyze site usage, and assist in our marketing efforts.</p>
+    <div class="cookie-actions"><button class="cookie-button" type="button" data-drawer="privacy">Cookies Settings</button><button class="cookie-button accept" id="accept-cookies" type="button">Accept All Cookies</button></div>
+  </aside>
+
+  <div class="drawer-scrim" aria-hidden="true"></div>
+  <aside class="side-drawer menu-drawer" id="menu-drawer" role="dialog" aria-modal="true" aria-labelledby="menu-drawer-title" aria-hidden="true" inert>
+    <div class="drawer-header"><h2 id="menu-drawer-title">Explore</h2><button class="drawer-close" type="button" aria-label="Close menu">×</button></div>
+    <div class="drawer-body">
+      <form class="drawer-menu-search" id="drawer-search-form"><input id="drawer-search" type="search" placeholder="Search parts" aria-label="Search parts"><button type="submit">SEARCH</button></form>
+      <nav class="drawer-links" aria-label="Site menu"><a href="index.html">Home</a><a href="about.html">About</a><a href="index.html#featured">Latest specials</a><a href="index.html#departments">Departments</a><a href="part-brands.html">Part brands</a><a href="index.html#parts-finder">Parts finder</a><a href="blog.html">Blog</a><a href="vehicle-brands.html">Vehicle brands</a></nav>
+      <p class="drawer-menu-label">Your account</p><nav class="drawer-links" aria-label="Account links"><a href="#" data-drawer="account">Sign in</a><a href="#" data-drawer="account">My garage</a></nav>
+    </div>
+  </aside>
+  <aside class="side-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true" inert>
+    <div class="drawer-header"><h2 id="cart-drawer-title">Your cart <span class="drawer-note">(<span class="cart-count">0</span>)</span></h2><button class="drawer-close" type="button" aria-label="Close cart">×</button></div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-footer" id="cart-footer" hidden><div class="cart-footer-row"><span>Items in your cart</span><small id="cart-total-count"></small></div><p>Availability and pricing are confirmed by your selected branch.</p><button class="drawer-primary" type="button" disabled>Continue to checkout</button></div>
+  </aside>
+  <aside class="side-drawer" id="account-drawer" role="dialog" aria-modal="true" aria-labelledby="account-drawer-title" aria-hidden="true" inert>
+    <div class="drawer-header"><h2 id="account-drawer-title">Sign in</h2><button class="drawer-close" type="button" aria-label="Close sign in">×</button></div>
+    <div class="drawer-body">
+      <p class="drawer-note">Sign in to keep your saved vehicles and account details together.</p>
+      <form class="account-form" id="account-form"><label>Email address<input name="email" type="email" autocomplete="email" placeholder="Email address" required></label><label>Password<span class="password-field"><input id="account-password" name="password" type="password" autocomplete="current-password" placeholder="Password" required><button class="password-toggle" type="button" aria-label="Show password">Show</button></span></label><div class="account-options"><label><input type="checkbox" name="remember"> Remember me</label><a href="#" data-account-help="reset">Forgot password?</a></div><button class="drawer-primary" type="submit">SIGN IN</button><p class="account-message" id="account-message" aria-live="polite"></p></form>
+      <p class="drawer-note">New to Goldwagen? <a class="account-register" href="#" data-account-help="register">Create an account</a></p><hr class="drawer-divider"><a class="employee-signin" href="#" data-account-help="employee">EMPLOYEE SIGN-IN</a>
+    </div>
+  </aside>
+  <aside class="side-drawer" id="privacy-drawer" role="dialog" aria-modal="true" aria-labelledby="privacy-drawer-title" aria-hidden="true" inert>
+    <div class="drawer-header"><h2 id="privacy-drawer-title">Cookie preferences</h2><button class="drawer-close" type="button" aria-label="Close cookie preferences">×</button></div>
+    <div class="drawer-body"><p class="drawer-note">Choose which optional cookies you allow. Necessary cookies keep the page working.</p><div class="preferences-list"><div><label>Necessary <input type="checkbox" checked disabled></label><p>Required for basic site functions.</p></div><div><label>Analytics <input type="checkbox"></label><p>Helps us understand how the site is used.</p></div><div><label>Personalization <input type="checkbox"></label><p>Remembers preferences for your next visit.</p></div></div></div>
+    <div class="drawer-footer"><button class="drawer-primary" id="save-cookie-preferences" type="button">SAVE PREFERENCES</button></div>
+  </aside>
+  <div class="modal-backdrop" id="modal-backdrop" role="presentation"><section class="modal article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button class="modal-close" type="button" aria-label="Close dialog">×</button></div><div id="modal-content"></div></section></div>
+
+  <script>
+    const articles = [
+      { title: "Changing a flat tyre: a calm, step-by-step approach", category: "How To’s / DIY", date: "08 Nov 2026", read: "5 min read", theme: "maintenance", art: "TYRE CARE", excerpt: "A few preparation steps can make a roadside wheel change safer and less stressful.", body: "Choose a level place away from traffic, switch on your hazard lights and secure the vehicle before reaching for the spare. Follow the vehicle handbook for jacking points, and never place any part of your body beneath a car supported only by a jack. If the location is unsafe, move to a safer place and call for assistance." },
+      { title: "Engine oil checks you can do at home", category: "How To’s / DIY", date: "28 Oct 2026", read: "4 min read", theme: "oil", art: "OIL CHECK", excerpt: "Learn when to check the level, how to read the dipstick and what to do if it looks low.", body: "Park on level ground and let the engine settle according to the handbook. Remove and wipe the dipstick, reinsert it fully, then check the level against its marks. Top up only with the oil grade specified for the vehicle, adding small amounts at a time." },
+      { title: "Replace tired wiper blades before the next downpour", category: "How To’s / DIY", date: "16 Oct 2026", read: "3 min read", theme: "safety", art: "CLEAR VIEW", excerpt: "Streaks, chatter and missed patches can all be clues that your blades are due for attention.", body: "Inspect the rubber edge for splits or hardening and clean the blade and windscreen with a suitable cleaner. If the blade still streaks, check the fitment instructions for the correct replacement length and connector. Test the new blades with washer fluid before driving." },
+      { title: "A simple tyre-pressure check for everyday drivers", category: "How To’s / DIY", date: "04 Oct 2026", read: "4 min read", theme: "maintenance", art: "TYRE PRESSURE", excerpt: "Correct pressures help your tyres wear evenly and keep the vehicle feeling predictable.", body: "Check pressure when tyres are cool and use the specification on the vehicle placard or in its handbook—not the maximum printed on the tyre sidewall. Remember to check the spare if your vehicle has one, and refit valve caps when you are finished." },
+      { title: "Jump-starting a car: what to check first", category: "How To’s / DIY", date: "22 Sep 2026", read: "5 min read", theme: "latest", art: "BATTERY BASICS", excerpt: "Before connecting cables, confirm the battery and vehicle instructions allow a jump start.", body: "Read both vehicle handbooks and use only a suitable, undamaged jump lead set. Connect the terminals in the sequence specified by the manufacturers, keeping cables clear of moving parts. If the battery is swollen, leaking or damaged, do not attempt a jump start." },
+      { title: "Driving in heavy rain: give yourself more room", category: "Road Safety", date: "12 Sep 2026", read: "4 min read", theme: "safety", art: "WET WEATHER", excerpt: "Adjust your speed, increase following distance and make every steering input smooth.", body: "Rain reduces visibility and grip. Slow down, leave a larger gap to the vehicle ahead, use lights when visibility is poor and avoid sudden braking or steering. If water is covering the road, do not drive through it when its depth or condition is uncertain." },
+      { title: "Before a long drive: a quick road-readiness check", category: "Road Safety", date: "30 Aug 2026", read: "4 min read", theme: "maintenance", art: "TRIP CHECK", excerpt: "A short walk-around can help catch obvious issues before you set off.", body: "Check tyre condition and pressure, lights, windscreen and washer fluid. Make sure essential items are secured, plan rest stops and review the route. If a warning light appears or a new noise develops, have it checked rather than hoping it will disappear." },
+      { title: "Keep a safe gap in changing traffic", category: "Road Safety", date: "15 Aug 2026", read: "3 min read", theme: "safety", art: "SAFE SPACE", excerpt: "A little extra following distance gives you more time to react to the unexpected.", body: "Choose a fixed point ahead and note when the vehicle in front passes it. In clear conditions, keep a generous time gap; increase it in rain, darkness, poor visibility or when the road surface is slippery. Avoid following so closely that you cannot see what is happening ahead." },
+      { title: "How often should an oil filter be replaced?", category: "FAQ", date: "02 Aug 2026", read: "3 min read", theme: "faq", art: "FILTER FAQ", excerpt: "The best interval depends on your vehicle’s service schedule and how it is driven.", body: "Use the maintenance schedule for your specific vehicle and engine. Many manufacturers specify oil and filter replacement together, but intervals can vary by model, age and operating conditions. Keep records of service work and ask a technician if the schedule is unclear." },
+      { title: "Can different engine oils be mixed?", category: "FAQ", date: "18 Jul 2026", read: "3 min read", theme: "faq", art: "OIL FAQ", excerpt: "Check the required specification before topping up, rather than relying on viscosity alone.", body: "Oil products can differ in approvals and performance requirements even when their viscosity grades look similar. Follow the vehicle handbook and use a product that meets the stated specification. If you are unsure what is already in the engine, ask a qualified workshop before mixing products." },
+      { title: "What do common dashboard warning lights mean?", category: "FAQ", date: "01 Jul 2026", read: "5 min read", theme: "faq", art: "DASHBOARD", excerpt: "A warning light may ask for attention immediately or simply remind you to check a system.", body: "Warning-light meanings vary by vehicle. Check the owner’s manual for the exact symbol and required action. If a red warning appears, the vehicle behaves unusually, or the manual says to stop, pull over safely and arrange assistance rather than continuing." },
+      { title: "Right to repair: making informed maintenance choices", category: "Latest Articles", date: "18 Jun 2026", read: "6 min read", theme: "latest", art: "YOUR CHOICE", excerpt: "Understand the questions to ask when arranging maintenance or choosing replacement parts.", body: "Keep service records, ask which parts and specifications are appropriate for your vehicle, and request clear information about the work being proposed. Warranty terms and local requirements can differ, so review the documents that apply to your vehicle and seek qualified advice when needed." }
+    ];
+    const featuredArticle = {
+      title: "Small checks today can make every trip easier",
+      category: "Featured story",
+      date: "07 Dec 2026",
+      read: "4 min read",
+      excerpt: "A simple routine for getting to know your car and spotting little maintenance needs before they become bigger distractions.",
+      body: "Set aside a few minutes regularly to look over your tyres, lights, windscreen and fluid levels. Refer to your vehicle handbook for the correct specifications, and keep a note of anything that changes. Routine checks do not replace scheduled servicing, but they can help you notice when something needs professional attention."
+    };
+    const categories = ["All Blogs", "How To’s / DIY", "Road Safety", "FAQ", "Latest Articles"];
+    const pageSize = 9;
+    let activeCategory = "All Blogs";
+    let currentPage = 1;
+    const categoryList = document.querySelector("#category-list");
+    const articleGrid = document.querySelector("#article-grid");
+    const articleCount = document.querySelector("#article-count");
+    const searchInput = document.querySelector("#blog-search");
+    const pagination = document.querySelector("#pagination");
+    const listingTitle = document.querySelector("#listing-title");
+    const modalBackdrop = document.querySelector("#modal-backdrop");
+    const modalTitle = document.querySelector("#modal-title");
+    const modalContent = document.querySelector("#modal-content");
+
+    function renderCategories() {
+      categoryList.innerHTML = categories.map((category) => {
+        const count = category === "All Blogs" ? articles.length : articles.filter((article) => article.category === category).length;
+        return `<button class="category-button" type="button" data-category="${category}" aria-pressed="${category === activeCategory}"><span>${category}</span><span class="category-count">${count}</span></button>`;
+      }).join("");
+    }
+
+    function renderPagination(pageCount) {
+      if (pageCount <= 1) {
+        pagination.innerHTML = "";
+        return;
+      }
+      pagination.innerHTML = `<button class="page-button" type="button" data-page="${currentPage - 1}" aria-label="Previous page" ${currentPage === 1 ? "disabled" : ""}>‹</button>${Array.from({ length: pageCount }, (_, index) => {
+        const page = index + 1;
+        return `<button class="page-button" type="button" data-page="${page}" ${page === currentPage ? 'aria-current="page"' : ""}>${page}</button>`;
+      }).join("")}<button class="page-button" type="button" data-page="${currentPage + 1}" aria-label="Next page" ${currentPage === pageCount ? "disabled" : ""}>›</button>`;
+    }
+
+    function renderArticles() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      const filtered = articles.filter((article) => {
+        const matchesCategory = activeCategory === "All Blogs" || article.category === activeCategory;
+        const matchesQuery = `${article.title} ${article.excerpt} ${article.category}`.toLocaleLowerCase().includes(query);
+        return matchesCategory && matchesQuery;
+      });
+      const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+      currentPage = Math.min(currentPage, pageCount);
+      const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+      listingTitle.textContent = activeCategory === "All Blogs" ? "Latest articles" : activeCategory;
+      articleCount.textContent = query ? `${filtered.length} matching article${filtered.length === 1 ? "" : "s"}` : `${filtered.length} articles`;
+      if (visible.length === 0) {
+        articleGrid.innerHTML = '<p class="no-articles">No articles match your search. Try another phrase or choose a different topic.</p>';
+      } else {
+        articleGrid.innerHTML = visible.map((article) => {
+          const index = articles.indexOf(article);
+          return `<button class="article-card" type="button" data-article-index="${index}" aria-label="Read article: ${article.title}"><span class="article-art" data-theme="${article.theme}" aria-hidden="true"><span>${article.art}</span></span><span class="article-card-body"><span class="article-meta"><span class="article-category">${article.category}</span><span>·</span><span>${article.read}</span></span><span class="article-card-title" role="heading" aria-level="3">${article.title}</span><span class="article-card-excerpt">${article.excerpt}</span><span class="read-more">READ ARTICLE &nbsp; →</span></span></button>`;
+        }).join("");
+      }
+      renderPagination(pageCount);
+    }
+
+    function openArticle(article) {
+      modalTitle.textContent = article.title;
+      modalContent.innerHTML = `<p class="article-modal-meta">${article.category} &nbsp; · &nbsp; ${article.date} &nbsp; · &nbsp; ${article.read}</p><p>${article.excerpt}</p><p>${article.body}</p>`;
+      modalBackdrop.classList.add("open");
+    }
+
+    renderCategories();
+    renderArticles();
+    document.querySelector("#category-list").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      currentPage = 1;
+      document.querySelectorAll(".category-button").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      renderArticles();
+    });
+    searchInput.addEventListener("input", () => { currentPage = 1; renderArticles(); });
+    pagination.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-page]");
+      if (!button || button.disabled) return;
+      currentPage = Number(button.dataset.page);
+      renderArticles();
+      document.querySelector(".blog-main").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    articleGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-article-index]");
+      if (button) openArticle(articles[Number(button.dataset.articleIndex)]);
+    });
+    document.querySelector("[data-featured-article]").addEventListener("click", () => openArticle(featuredArticle));
+
+    document.querySelectorAll("[data-modal]").forEach((button) => {
+      button.addEventListener("click", () => {
+        modalTitle.textContent = "Choose your branch";
+        modalContent.innerHTML = '<p>Select a branch to see local availability and collection options.</p><input type="search" aria-label="Search branches" placeholder="Search branches...">';
+        modalBackdrop.classList.add("open");
+      });
+    });
+    function closeModal() { modalBackdrop.classList.remove("open"); }
+    modalBackdrop.querySelector(".modal-close").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (event) => { if (event.target === modalBackdrop) closeModal(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+  </script>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092788">
+  <title>Part Brands | Goldwagen</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    :root {
+      --blue: #082687;
+      --blue-deep: #061f70;
+      --red: #e52235;
+      --ink: #20283a;
+      --muted: #687184;
+      --line: #e5e8ef;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #fff; }
+    button, input { font: inherit; }
+    .content-width { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+    .site-header { color: #fff; background: var(--blue); box-shadow: 0 2px 8px #081c5a26; }
+    .header-top { min-height: 60px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 20px; border-bottom: 1px solid #ffffff24; }
+    .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px; border: 0; color: inherit; background: transparent; cursor: pointer; }
+    .icon-button svg { width: 21px; height: 21px; }
+    .menu-button { justify-self: start; padding-left: 0; }
+    .header-actions { display: flex; justify-self: end; gap: 8px; }
+    .logo { display: block; width: 190px; height: auto; }
+    .cart-count { display: inline-grid; width: 19px; height: 19px; place-items: center; border-radius: 50%; color: #fff; background: var(--red); font-size: 12px; font-weight: 700; }
+    .desktop-links { display: none; align-items: center; justify-content: center; gap: 25px; min-height: 40px; padding: 0 24px; border-top: 1px solid #ffffff20; font-size: 12px; font-weight: 700; }
+    .desktop-links a { color: #fff; text-decoration: none; }
+    .desktop-links a:hover { text-decoration: underline; }
+    .nav-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 1280px; margin: auto; padding: 6px 15px 10px; }
+    .tool-button { min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #ffffff26; border-radius: 6px; color: #fff; background: #ffffff0d; font-size: 12px; font-weight: 700; letter-spacing: .15px; text-decoration: none; cursor: pointer; }
+    .tool-button:hover { background: #ffffff20; }
+    .tool-button svg { width: 15px; height: 15px; }
+    .branch-button, .search-wrap { grid-column: 1 / -1; }
+    .search-wrap { height: 40px; display: flex; align-items: center; border: 1px solid #ffffff30; border-radius: 6px; background: #ffffff25; overflow: hidden; }
+    .search-wrap input { width: 100%; height: 100%; padding: 0 15px; border: 0; outline: 0; color: #fff; background: transparent; font-size: 13px; }
+    .search-wrap input::placeholder { color: #d7def4a6; }
+    .search-wrap button { width: 48px; height: 100%; border: 0; color: #fff; background: transparent; cursor: pointer; }
+    .search-wrap svg { width: 18px; height: 18px; }
+
+    .page-hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(120deg, #071f70, #10409e); }
+    .page-hero::after { position: absolute; top: -190px; right: -80px; width: 500px; height: 500px; border: 1px solid #ffffff20; border-radius: 50%; content: ""; box-shadow: 0 0 0 40px #ffffff08, 0 0 0 90px #ffffff06; }
+    .page-hero-inner { position: relative; z-index: 1; min-height: 260px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-top: 42px; padding-bottom: 42px; }
+    .breadcrumb { margin: 0 0 15px; color: #d0dbff; font-size: 12px; }
+    .breadcrumb a { color: #fff; text-decoration: none; }
+    .page-hero h1 { max-width: 700px; margin: 0 0 12px; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; }
+    .page-hero p:last-child { max-width: 650px; margin: 0; color: #e1e8ff; font-size: 14px; line-height: 1.65; }
+    .hero-count { position: relative; z-index: 1; min-width: 145px; padding: 20px; border: 1px solid #ffffff42; border-radius: 8px; background: #ffffff12; text-align: center; }
+    .hero-count strong { display: block; color: #fff; font-size: 38px; }
+    .hero-count span { color: #dbe4ff; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+    .directory-section { padding: 36px 0 58px; background: #f7f8fb; }
+    .directory-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+    .directory-heading h2 { margin: 0 0 7px; color: #1d273b; font-size: 23px; }
+    .directory-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .directory-count { flex: 0 0 auto; color: var(--muted); font-size: 12px; }
+    .directory-controls { display: grid; grid-template-columns: minmax(220px, 1fr) auto; align-items: center; gap: 15px; margin-bottom: 18px; }
+    .brand-search { position: relative; }
+    .brand-search input { width: 100%; height: 44px; padding: 0 42px 0 14px; border: 1px solid #dfe3eb; border-radius: 5px; color: #263248; background: #fff; font-size: 13px; }
+    .brand-search input:focus { outline: 2px solid #b8c8ff; border-color: var(--blue); }
+    .brand-search svg { position: absolute; top: 12px; right: 13px; width: 19px; height: 19px; color: #687184; pointer-events: none; }
+    .alphabet-filter { display: flex; flex-wrap: wrap; justify-content: end; gap: 4px; }
+    .alphabet-filter button { min-width: 28px; height: 29px; padding: 0 7px; border: 1px solid transparent; border-radius: 4px; color: #536077; background: transparent; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .alphabet-filter button:hover, .alphabet-filter button[aria-pressed="true"] { border-color: #d7def4; color: var(--blue); background: #edf1fc; }
+    .part-brand-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .part-brand-card { min-width: 0; min-height: 92px; display: flex; align-items: center; justify-content: center; padding: 14px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; box-shadow: 0 1px 2px #14265008; text-align: center; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+    .part-brand-card:hover { border-color: #bcc9e9; box-shadow: 0 5px 15px #172a5210; transform: translateY(-2px); }
+    .brand-wordmark { max-width: 100%; color: #28334a; font-size: clamp(12px, 1.1vw, 16px); font-weight: 800; letter-spacing: .025em; line-height: 1.25; overflow-wrap: anywhere; }
+    .no-brands { grid-column: 1 / -1; padding: 45px 20px; border: 1px dashed #d5dbe6; border-radius: 6px; color: var(--muted); background: #fff; text-align: center; }
+    .newsletter { padding: 34px 0; color: #fff; background: var(--blue); }
+    .newsletter-inner { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 25px; }
+    .newsletter h2 { margin: 0 0 8px; font-size: 20px; }
+    .newsletter p { margin: 0; color: #dbe4ff; font-size: 13px; line-height: 1.5; }
+    .newsletter-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .newsletter-form input { width: 100%; min-width: 0; height: 42px; padding: 0 10px; border: 1px solid #ffffff40; border-radius: 4px; color: #fff; background: #ffffff12; font-size: 12px; }
+    .newsletter-form input::placeholder { color: #dbe4ff; }
+    .newsletter-form button { min-height: 42px; grid-column: 1 / -1; border: 0; border-radius: 4px; color: #fff; background: var(--red); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .newsletter-message { grid-column: 1 / -1; min-height: 16px; font-size: 12px; }
+    .site-footer { color: #dce4ff; background: var(--blue-deep); }
+    .footer-intro { display: grid; grid-template-columns: 175px 1fr auto; align-items: center; gap: 25px; padding: 27px 0; border-bottom: 1px solid #ffffff20; }
+    .footer-logo { display: block; width: 155px; height: auto; }
+    .footer-intro p { margin: 0; color: #e5eaff; font-size: 13px; line-height: 1.6; }
+    .footer-columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 27px 0; }
+    .footer-column h3 { margin: 0 0 14px; color: #fff; font-size: 13px; text-transform: uppercase; }
+    .footer-column a { display: block; width: fit-content; margin-bottom: 11px; color: #dce4ff; font-size: 12px; text-decoration: none; }
+    .footer-column a:hover { color: #fff; text-decoration: underline; }
+    .footer-column p { margin: 0 0 12px; color: #dce4ff; font-size: 12px; line-height: 1.55; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding: 15px 0; border-top: 1px solid #ffffff20; color: #c3cdec; font-size: 11px; }
+    .footer-socials { display: flex; gap: 8px; }
+    .footer-socials a { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #ffffff35; border-radius: 50%; color: #fff; font-size: 11px; text-decoration: none; }
+    .cookie-banner { position: fixed; z-index: 5; right: 0; bottom: 0; left: 0; padding: 15px max(18px, calc((100% - 1200px) / 2)); border-top: 1px solid #e1e3e7; background: #fff; box-shadow: 0 -3px 14px #151c2a12; }
+    .cookie-banner[hidden] { display: none; }
+    .cookie-banner p { margin: 0 0 12px; color: #626a78; font-size: 13px; line-height: 1.5; }
+    .cookie-actions { display: flex; gap: 10px; }
+    .cookie-button { min-width: 150px; min-height: 40px; padding: 0 16px; border: 1px solid #d9dce2; border-radius: 6px; color: #3d4655; background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .cookie-button.accept { border-color: var(--blue); color: #fff; background: var(--blue); }
+    .preferences-list { display: grid; gap: 17px; }
+    .preferences-list label { display: flex; justify-content: space-between; gap: 12px; color: #263248; font-size: 13px; }
+    .preferences-list p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    @media (min-width: 900px) {
+      .header-top { min-height: 66px; padding: 0 max(24px, calc((100% - 1240px) / 2)); }
+      .desktop-links { display: flex; }
+      .nav-tools { grid-template-columns: 1.15fr .8fr .8fr 2fr; padding: 12px 24px 14px; }
+      .branch-button, .search-wrap { grid-column: auto; }
+      .tool-button { min-height: 42px; }
+    }
+    @media (max-width: 900px) {
+      .part-brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .directory-controls { grid-template-columns: 1fr; }
+      .alphabet-filter { justify-content: start; }
+      .newsletter-inner { grid-template-columns: 1fr; gap: 18px; }
+      .footer-intro { grid-template-columns: 1fr auto; gap: 15px; }
+      .footer-intro p { grid-column: 1 / -1; grid-row: 2; }
+      .footer-columns { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .header-top { min-height: 60px; padding: 0 14px; }
+      .logo { width: 166px; }
+      .header-actions { gap: 3px; }
+      .header-actions .icon-button { padding: 6px; }
+      .nav-tools { padding: 6px 15px 10px; }
+      .page-hero-inner { min-height: 220px; align-items: flex-start; flex-direction: column; gap: 18px; padding-top: 30px; padding-bottom: 25px; }
+      .hero-count { display: none; }
+      .directory-section { padding: 28px 0 40px; }
+      .directory-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .part-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .part-brand-card { min-height: 76px; }
+      .footer-intro { grid-template-columns: 1fr auto; }
+      .footer-logo { width: 145px; }
+      .cookie-banner { padding: 14px 18px 16px; }
+      .cookie-actions { gap: 8px; }
+      .cookie-button { min-width: 0; flex: 1; padding: 0 8px; }
+    }
+    @media (max-width: 360px) {
+      .logo { width: 145px; }
+      .header-actions svg { width: 19px; height: 19px; }
+      .tool-button { font-size: 10px; }
+      .cookie-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <button class="icon-button menu-button" type="button" aria-label="Open menu" data-drawer="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <a href="index.html" aria-label="Goldwagen home"><img class="logo" src="https://media.goldwagen.com/stores/za.co.storefront8.vysfl1.goldwagen/pictures/goldwagen-logo-head_w8jf.png" alt="Goldwagen"></a>
+      <div class="header-actions">
+        <button class="icon-button" type="button" aria-label="Shopping cart" data-drawer="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-count">0</span></button>
+        <button class="icon-button" type="button" aria-label="Sign in" data-drawer="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20z"/></svg></button>
+      </div>
+    </div>
+    <nav class="desktop-links" aria-label="Main navigation"><a href="about.html">About</a><a href="index.html#departments">Departments</a><a href="part-brands.html" aria-current="page">Part brands</a><a href="index.html#featured">Latest specials</a><a href="blog.html">Blog</a><a href="vehicle-brands.html">Vehicle brands</a></nav>
+    <div class="nav-tools">
+      <button class="tool-button branch-button" type="button" data-modal="branch-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h14v18H5zM8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></svg>CHOOSE YOUR BRANCH</button>
+      <a class="tool-button" href="index.html#parts-finder"><span aria-hidden="true">⌕</span>PARTS FINDER</a>
+      <button class="tool-button" type="button" data-drawer="account"><span aria-hidden="true">▱</span>MY GARAGE</button>
+      <form class="search-wrap" id="search-form" role="search"><input id="site-search" name="search" type="search" placeholder="SEARCH.. (OE NUMBER, GW NUMBER, DESCRIPTION, ETC)" aria-label="Search car parts"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></form>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="content-width page-hero-inner">
+        <div><p class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Part brands</p><h1>Trusted part brands</h1><p>Browse quality brands across our automotive parts range. Search the directory or filter it alphabetically to find a brand.</p></div>
+        <div class="hero-count"><strong>160</strong><span>part brands</span></div>
+      </div>
+    </section>
+
+    <section class="directory-section">
+      <div class="content-width">
+        <div class="directory-heading">
+          <div><h2>Explore our part brands</h2><p>Brand availability may vary by part and branch.</p></div>
+          <span class="directory-count" id="brand-count" aria-live="polite">160 brands</span>
+        </div>
+        <div class="directory-controls">
+          <label class="brand-search">
+            <input id="brand-search" type="search" placeholder="Search brands" aria-label="Search brands">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          </label>
+          <div class="alphabet-filter" id="alphabet-filter" role="group" aria-label="Filter brands by first letter"></div>
+        </div>
+        <div class="part-brand-grid" id="part-brand-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="newsletter" id="newsletter">
+    <div class="content-width newsletter-inner">
+      <div><h2>SIGN UP TO OUR NEWSLETTER</h2><p>Get product updates, helpful guides and the latest offers in your inbox.</p></div>
+      <form class="newsletter-form" id="newsletter-form">
+        <input name="firstName" autocomplete="given-name" placeholder="First name" aria-label="First name" required>
+        <input name="lastName" autocomplete="family-name" placeholder="Last name" aria-label="Last name" required>
+        <input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" aria-label="Phone number">
+        <input name="email" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+        <button type="submit">SUBSCRIBE</button><span class="newsletter-message" id="newsletter-message" aria-live="polite"></span>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="content-width">
+      <div class="footer-intro"><a href="index.html" aria-label="Goldwagen home"><img class="footer-logo" src="https://media.goldwagen.com/stores/za.co.storefront8.vysfl1.goldwagen/pictures/goldwagen-logo-head_w8jf.png" alt="Goldwagen"></a><p>Find quality parts and trusted service for your next journey. Use the parts finder or contact your local branch for help.</p><button class="tool-button" type="button" data-modal="branch-modal">STORE LOCATOR</button></div>
+      <div class="footer-columns">
+        <div class="footer-column"><h3>Information</h3><a href="about.html">About us</a><a href="index.html#featured">Latest specials</a><a href="part-brands.html">Part brands</a><a href="vehicle-brands.html">Vehicle brands</a><a href="blog.html">Blog</a></div>
+        <div class="footer-column"><h3>Compliance</h3><a href="about.html">Terms and conditions</a><a href="about.html">Privacy information</a><a href="about.html">Returns information</a></div>
+        <div class="footer-column"><h3>Accounts</h3><a href="#" data-drawer="account">Account profile</a><a href="#" data-drawer="account">Saved vehicles</a><a href="#" data-drawer="account">Order history</a></div>
+        <div class="footer-column"><h3>Contact us</h3><p>Need help finding a part or a nearby branch?</p><a href="#" data-modal="branch-modal">Find your nearest branch</a><a href="index.html#parts-finder">Search for a part</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Goldwagen. All rights reserved.</span><div class="footer-socials" aria-label="Social links"><a href="#newsletter" aria-label="Facebook">f</a><a href="#newsletter" aria-label="Instagram">◎</a><a href="#newsletter" aria-label="YouTube">▶</a></div></div>
+    </div>
+  </footer>
+
+  <aside class="cookie-banner" id="cookie-banner" aria-label="Cookie notice">
+    <p>By clicking “Accept All Cookies”, you agree to the storing of cookies on your device to enhance site navigation, analyze site usage, and assist in our marketing efforts.</p>
+    <div class="cookie-actions"><button class="cookie-button" type="button" data-drawer="privacy">Cookies Settings</button><button class="cookie-button accept" id="accept-cookies" type="button">Accept All Cookies</button></div>
+  </aside>
+
+  <div class="drawer-scrim" aria-hidden="true"></div>
+  <aside class="side-drawer menu-drawer" id="menu-drawer" role="dialog" aria-modal="true" aria-labelledby="menu-drawer-title" aria-hidden="true" inert>
+    <div class="drawer-header"><h2 id="menu-drawer-title">Explore</h2><button class="drawer-close" type="button" aria-label="Close menu">×</button></div>
+    <div class="drawer-body">
+      <form class="drawer-menu-search" id="drawer-search-form"><input id="drawer-search" type="search" placeholder="Search parts" aria-label="Search parts"><button type="submit">SEARCH</button></form>
+      <nav class="drawer-links" aria-label="Site menu"><a href="index.html">Home</a><a href="about.html">About</a><a href="index.html#featured">Latest specials</a><a href="index.html#departments">Departments</a><a href="part-brands.html">Part brands</a><a href="index.html#parts-finder">Parts finder</a><a href="blog.html">Blog</a><a href="vehicle-brands.html">Vehicle brands</a></nav>
+      <p class="drawer-menu-label">Your account</p><nav class="drawer-links" aria-label="Account links"><a href="#" data-drawer="account">Sign in</a><a href="#" data-drawer="account">My garage</a></nav>
+    </div>
+  </aside>
+  <aside class="side-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true" inert>
+    <div class="drawer-header"><h2 id="cart-drawer-title">Your cart <span class="drawer-note">(<span class="cart-count">0</span>)</span></h2><button class="drawer-close" type="button" aria-label="Close cart">×</button></div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-footer" id="cart-footer" hidden><div class="cart-footer-row"><span>Items in your cart</span><small id="cart-total-count"></small></div><p>Availability and pricing are confirmed by your selected branch.</p><button class="drawer-primary" type="button" disabled>Continue to checkout</button></div>
+  </aside>
+  <aside class="side-drawer" id="account-drawer" role="dialog" aria-modal="true" aria-labelledby="account-drawer-title" aria-hidden="true" inert>
+    <div class="drawer-header"><h2 id="account-drawer-title">Sign in</h2><button class="drawer-close" type="button" aria-label="Close sign in">×</button></div>
+    <div class="drawer-body">
+      <p class="drawer-note">Sign in to keep your saved vehicles and account details together.</p>
+      <form class="account-form" id="account-form"><label>Email address<input name="email" type="email" autocomplete="email" placeholder="Email address" required></label><label>Password<span class="password-field"><input id="account-password" name="password" type="password" autocomplete="current-password" placeholder="Password" required><button class="password-toggle" type="button" aria-label="Show password">Show</button></span></label><div class="account-options"><label><input type="checkbox" name="remember"> Remember me</label><a href="#" data-account-help="reset">Forgot password?</a></div><button class="drawer-primary" type="submit">SIGN IN</button><p class="account-message" id="account-message" aria-live="polite"></p></form>
+      <p class="drawer-note">New to Goldwagen? <a class="account-register" href="#" data-account-help="register">Create an account</a></p><hr class="drawer-divider"><a class="employee-signin" href="#" data-account-help="employee">EMPLOYEE SIGN-IN</a>
+    </div>
+  </aside>
+  <aside class="side-drawer" id="privacy-drawer" role="dialog" aria-modal="true" aria-labelledby="privacy-drawer-title" aria-hidden="true" inert>
+    <div class="drawer-header"><h2 id="privacy-drawer-title">Cookie preferences</h2><button class="drawer-close" type="button" aria-label="Close cookie preferences">×</button></div>
+    <div class="drawer-body"><p class="drawer-note">Choose which optional cookies you allow. Necessary cookies keep the page working.</p><div class="preferences-list"><div><label>Necessary <input type="checkbox" checked disabled></label><p>Required for basic site functions.</p></div><div><label>Analytics <input type="checkbox"></label><p>Helps us understand how the site is used.</p></div><div><label>Personalization <input type="checkbox"></label><p>Remembers preferences for your next visit.</p></div></div></div>
+    <div class="drawer-footer"><button class="drawer-primary" id="save-cookie-preferences" type="button">SAVE PREFERENCES</button></div>
+  </aside>
+  <div class="modal-backdrop" id="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button class="modal-close" type="button" aria-label="Close dialog">×</button></div><div id="modal-content"></div></section></div>
+
+  <script>
+    const partBrands = [
+      "AC DELCO","ACKOJA","AE","AJE","ALLICHEM","ALPENFIX","AMK","AMT","ANROI","APLIC","ARNOTT","ATE","BBR","BEARMACH","BEHR THERMO-TRONIK","BELAIR","BERU","BILSTEIN","BLIXEM","BLUE-PRINT","BOGAP","BORGWARNER","BORSEHUNG","BOSCH","BREMI","CADIC","CASTROL","CHAMPION","CHITAO","CONTINENTAL","COOLXPERT","CORTECO","CTEK","DAYCO","DELPHI","DENSO","DEPO","DPA","DS","ELF","ELRING","ENERGIZER","ENERTEC","EUROL","EUROLAMP","EXEDY","EXIDE","FACET","FAE","FAG","FEBI","FERODO","FILTRON","FTE","GABRIEL","GARRETT","GATES","GEMO","GIRLOCK","GLYCO","GMB","GOETZE","GOLDWAGEN","GRACE AUTO","GUD","GUD SELECT","HC CAR GO","HELLA","HENGST FILTER","HEPU","INA","IPD","JAHN","JAPAN PARTS","JRONE","KAVO","KITRONIC","KOLBENSCHMIDT","KOSTAL","KYB","LEMFORDER","LIQUI MOLY","LOBRO","LUK","MAGNETI MARELLI","MAHLE ORIGINAL","MANN FILTER","MAZDA","MEYLE HD QUALITY","MEYLE ORIGINAL","MEYLE PD","MOBIL","MONROE","MOTOEURO","MOTORCRAFT","NGK","NRF","NURAL","OEM","OETIKER","OPTIBELT","OPTIMAL","OSRAM","OSTEAM","OSVAT","PAGID","PAYEN","PHILIPS","PHIRA","PIERBURG","PRATELY","PREPSOL","PS23","PSB","PSH PLUS LINE","PURFLUX","Q-PRODUCTS","QBOND","RAM","REINOL","SACHS","SAFELINE","SALERI","SHELL","SHIELD","SKF","SOLICAR","SPANJAARD","STABILUS","SUREBRAKE","SUZUKI","TC CHICOTES","TEXTAR","TOPRAN","TRS","TRW","TRW Engine","TYC","TYG","VAICO","VALEO","VARTA","VDO","VEMO","VENKI","VICTOR REINZ","VIEMAR","VIEWMAX","VIKA","VIKA SERVICE","VIKA-ELITE","VIKA-STO","VITESCO","WAG","WAGPLUS","WAHLER","WOLF","YSK","ZIMMERMANN","ZINNI & GUELL"
+    ];
+    const brandGrid = document.querySelector("#part-brand-grid");
+    const brandSearch = document.querySelector("#brand-search");
+    const brandCount = document.querySelector("#brand-count");
+    let activeLetter = "ALL";
+    const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+
+    document.querySelector("#alphabet-filter").innerHTML = letters.map((letter) => `<button type="button" data-letter="${letter}" aria-pressed="${letter === activeLetter}">${letter}</button>`).join("");
+
+    function renderBrands() {
+      const query = brandSearch.value.trim().toLocaleUpperCase();
+      const filtered = partBrands.filter((brand) => brand.toLocaleUpperCase().includes(query) && (activeLetter === "ALL" || brand.toLocaleUpperCase().startsWith(activeLetter)));
+      brandCount.textContent = query || activeLetter !== "ALL" ? `${filtered.length} of ${partBrands.length} brands` : `${partBrands.length} brands`;
+      if (filtered.length === 0) {
+        brandGrid.innerHTML = '<p class="no-brands">No brands match your search. Try another name or letter.</p>';
+        return;
+      }
+      brandGrid.innerHTML = filtered.map((brand) => `<article class="part-brand-card"><span class="brand-wordmark">${brand}</span></article>`).join("");
+    }
+
+    document.querySelector("#alphabet-filter").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-letter]");
+      if (!button) return;
+      activeLetter = button.dataset.letter;
+      document.querySelectorAll("#alphabet-filter button").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      renderBrands();
+    });
+    brandSearch.addEventListener("input", renderBrands);
+    renderBrands();
+
+    const backdrop = document.querySelector("#modal-backdrop");
+    const modalTitle = document.querySelector("#modal-title");
+    const modalContent = document.querySelector("#modal-content");
+    document.querySelectorAll("[data-modal]").forEach((button) => {
+      button.addEventListener("click", () => {
+        modalTitle.textContent = "Choose your branch";
+        modalContent.innerHTML = '<p>Select a branch to see local availability and collection options.</p><input type="search" aria-label="Search branches" placeholder="Search branches...">';
+        backdrop.classList.add("open");
+      });
+    });
+    function closeModal() { backdrop.classList.remove("open"); }
+    backdrop.querySelector(".modal-close").addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (event) => { if (event.target === backdrop) closeModal(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+  </script>
+  <script src="site.js"></script>
+</body>
+</html>

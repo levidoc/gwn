@@ -1,0 +1,113 @@
+.drawer-scrim {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  visibility: hidden;
+  background: #071639a8;
+  opacity: 0;
+  transition: opacity .22s ease, visibility .22s ease;
+}
+
+.drawer-scrim.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.side-drawer {
+  position: fixed;
+  z-index: 21;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: min(440px, 100%);
+  flex-direction: column;
+  color: #20283a;
+  background: #fff;
+  box-shadow: 0 0 36px #07163935;
+  transform: translateX(102%);
+  transition: transform .24s ease;
+}
+
+.side-drawer.open { transform: translateX(0); }
+.side-drawer.menu-drawer { right: auto; left: 0; transform: translateX(-102%); }
+.side-drawer.menu-drawer.open { transform: translateX(0); }
+
+.drawer-header {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid #e5e8ef;
+}
+
+.drawer-header h2 { margin: 0; color: #182440; font-size: 19px; }
+.drawer-close { width: 36px; height: 36px; border: 0; border-radius: 50%; color: #4d586b; background: #f0f2f6; font-size: 22px; }
+.drawer-body { flex: 1; overflow: auto; padding: 20px 22px; }
+.drawer-footer { padding: 16px 22px; border-top: 1px solid #e5e8ef; background: #fff; }
+.drawer-footer p, .drawer-note { color: #687184; font-size: 13px; line-height: 1.55; }
+
+.drawer-links { display: grid; gap: 0; }
+.drawer-links a { display: flex; min-height: 52px; align-items: center; justify-content: space-between; border-bottom: 1px solid #eef0f4; color: #263248; font-size: 14px; font-weight: 700; text-decoration: none; }
+.drawer-links a::after { content: "›"; color: #8992a2; font-size: 22px; font-weight: 400; }
+.drawer-links a:hover { color: #082687; }
+.drawer-menu-label { margin: 25px 0 8px; color: #778194; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.drawer-menu-search { display: flex; gap: 8px; margin-bottom: 18px; }
+.drawer-menu-search input { width: 100%; min-width: 0; height: 42px; padding: 0 12px; border: 1px solid #dfe3eb; border-radius: 5px; }
+.drawer-menu-search button, .drawer-primary { min-height: 42px; padding: 0 16px; border: 0; border-radius: 5px; color: #fff; background: #082687; font-size: 12px; font-weight: 700; }
+
+.drawer-empty { display: grid; min-height: 230px; align-content: center; justify-items: center; text-align: center; }
+.drawer-empty-icon { display: grid; width: 64px; height: 64px; place-items: center; margin-bottom: 16px; border-radius: 50%; color: #082687; background: #edf1fc; font-size: 26px; }
+.drawer-empty h3 { margin: 0 0 7px; color: #263248; font-size: 17px; }
+.drawer-empty p { max-width: 280px; margin: 0 0 17px; color: #687184; font-size: 13px; line-height: 1.5; }
+.drawer-empty a { color: #082687; font-size: 12px; font-weight: 700; text-decoration: none; }
+
+.cart-line { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; padding: 15px 0; border-bottom: 1px solid #e8ebf1; }
+.cart-line h3 { margin: 0 0 5px; color: #263248; font-size: 13px; line-height: 1.4; }
+.cart-line p { margin: 0; color: #778194; font-size: 11px; }
+.cart-quantity { display: flex; align-items: center; gap: 10px; }
+.cart-quantity button { width: 28px; height: 28px; border: 1px solid #dfe3eb; border-radius: 4px; color: #263248; background: #fff; }
+.cart-quantity span { min-width: 15px; text-align: center; font-size: 12px; }
+.cart-remove { justify-self: end; padding: 3px 0; border: 0; color: #9c3440; background: transparent; font-size: 11px; }
+.cart-footer-row { display: flex; justify-content: space-between; margin-bottom: 12px; color: #263248; font-size: 13px; font-weight: 700; }
+.cart-footer-row small { color: #687184; font-size: 11px; font-weight: 400; }
+.drawer-primary { width: 100%; }
+.drawer-primary:disabled { cursor: not-allowed; opacity: .55; }
+
+.account-form { display: grid; gap: 14px; }
+.account-form label { display: grid; gap: 7px; color: #596477; font-size: 12px; font-weight: 700; }
+.account-form input[type="email"], .account-form input[type="password"], .account-form input[type="text"] { width: 100%; height: 43px; padding: 0 12px; border: 1px solid #dfe3eb; border-radius: 5px; color: #263248; background: #fff; font-size: 13px; }
+.password-field { position: relative; }
+.password-field input { padding-right: 68px !important; }
+.password-toggle { position: absolute; top: 50%; right: 8px; padding: 6px; border: 0; color: #082687; background: transparent; font-size: 11px; transform: translateY(-50%); }
+.account-options { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #596477; font-size: 12px; }
+.account-options label { display: flex; align-items: center; gap: 6px; }
+.account-options a, .account-register { color: #082687; font-size: 12px; text-decoration: none; }
+.account-message { min-height: 18px; margin: 0; color: #687184; font-size: 12px; line-height: 1.5; }
+.drawer-divider { margin: 22px 0; border: 0; border-top: 1px solid #e5e8ef; }
+.employee-signin { display: block; width: 100%; padding: 13px; border: 1px solid #dfe3eb; border-radius: 5px; color: #082687; background: #fff; font-size: 12px; font-weight: 700; text-align: center; text-decoration: none; }
+
+body.drawer-open { overflow: hidden; }
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 15;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 20px;
+  background: #071639a8;
+}
+
+.modal-backdrop.open { display: grid; }
+.modal { width: min(440px, 100%); padding: 24px; border-radius: 9px; background: #fff; box-shadow: 0 15px 55px #0003; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.modal h2 { margin: 0; font-size: 19px; }
+.modal-close { padding: 4px 8px; border: 0; color: #687184; background: transparent; font-size: 24px; cursor: pointer; }
+.modal p { color: #687184; font-size: 14px; line-height: 1.5; }
+.modal input[type="search"] { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #dfe3eb; border-radius: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-scrim, .side-drawer { transition: none; }
+}
